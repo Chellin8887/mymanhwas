@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ereschia — Next-Gen Manga, Manhwa, Manhua & Comic Platform</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- FontAwesome 6.5 CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-void: #050811;
+      --bg-deep: #090f20;
+      --bg-card: #0e172e;
+      --bg-card-hover: #132040;
+      --blue-dark: #1d4ed8;
+      --blue-royal: #2563eb;
+      --blue-bright: #3b82f6;
+      --blue-glow: rgba(37, 99, 235, 0.45);
+      --cyan-accent: #38bdf8;
+      --border-subtle: rgba(59, 130, 246, 0.18);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 15% 0%, #0f1f47 0%, #070c1a 42%, #04060d 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .brand-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050811;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #1d4ed8, #0f172a);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b82f6;
+    }
+
+    /* Glassmorphism Navbar */
+    .navbar-ereschia {
+      background: rgba(6, 10, 22, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-logo {
+      background: linear-gradient(135deg, #60a5fa 0%, #2563eb 50%, #1d4ed8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+    }
+
+    /* Gradient Buttons & Surfaces */
+    .btn-blue-grad {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 12px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    }
+    .btn-blue-grad:hover {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.55);
+    }
+
+    .btn-glass {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: #e2e8f0;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    .btn-glass:hover, .btn-glass.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(15, 23, 42, 0.9));
+      border-color: #3b82f6;
+      color: #fff;
+    }
+
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(14, 23, 46, 0.88) 0%, rgba(7, 12, 26, 0.94) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Hero Banner */
+    .hero-section {
+      background: linear-gradient(125deg, #070d1f 0%, #0f214d 52%, #060a16 100%);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.32) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Scroll Reveal Animations: Fade In Up on scroll down, Fade Out Down on scroll up */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Work Cards & Interactive Dark Blue Border Click Animation */
+    .work-card {
+      background: linear-gradient(165deg, #0e1832 0%, #080e1e 100%);
+      border: 2px solid rgba(59, 130, 246, 0.16);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.28s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(59, 130, 246, 0.55);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Active / Clicked Dark Blue Border Animation */
+    .work-card.card-clicked {
+      border-color: #1e3a8a !important;
+      box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.65), 0 0 28px rgba(37, 99, 235, 0.85) !important;
+      transform: scale(0.97);
+      animation: darkBluePulse 0.42s ease forwards;
+    }
+
+    @keyframes darkBluePulse {
+      0% {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.85);
+        transform: scale(0.97);
+      }
+      55% {
+        border-color: #1e3a8a;
+        box-shadow: 0 0 0 7px rgba(29, 78, 216, 0.45), 0 0 26px rgba(30, 64, 175, 0.9);
+        transform: scale(1.02);
+      }
+      100% {
+        border-color: #172554;
+        box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.8);
+        transform: scale(1);
+      }
+    }
+
+    .cover-wrapper {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #060a14;
+    }
+
+    .cover-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .work-card:hover .cover-wrapper img {
+      transform: scale(1.06);
+    }
+
+    .badge-type {
+      background: rgba(6, 10, 22, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #93c5fd;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-age-3 {
+      background: rgba(16, 185, 129, 0.9);
+      color: #fff;
+    }
+    .badge-age-13 {
+      background: rgba(37, 99, 235, 0.92);
+      color: #fff;
+    }
+    .badge-age-18 {
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+    }
+
+    .rank-medal {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .rank-1 { background: linear-gradient(135deg, #facc15, #ca8a04); color: #090d16; box-shadow: 0 0 14px rgba(250, 204, 21, 0.5); }
+    .rank-2 { background: linear-gradient(135deg, #e2e8f0, #94a3b8); color: #090d16; }
+    .rank-3 { background: linear-gradient(135deg, #fb923c, #c2410c); color: #fff; }
+    .rank-other { background: rgba(30, 58, 138, 0.45); border: 1px solid rgba(59, 130, 246, 0.3); color: #93c5fd; }
+
+    /* Search Bar */
+    .search-box-group {
+      background: rgba(9, 15, 32, 0.95);
+      border: 1.5px solid rgba(59, 130, 246, 0.35);
+      border-radius: 14px;
+      transition: all 0.25s ease;
+    }
+    .search-box-group:focus-within {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
+    }
+
+    /* Reader Image Container */
+    .reader-page-img {
+      max-width: 820px;
+      width: 100%;
+      display: block;
+      margin: 0 auto;
+      border-radius: 4px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Star Rating Interactive */
+    .star-btn {
+      cursor: pointer;
+      transition: transform 0.15s ease, color 0.15s ease;
+      font-size: 1.35rem;
+      color: #475569;
+    }
+    .star-btn.active, .star-btn:hover {
+      color: #facc15;
+      transform: scale(1.18);
+    }
+
+    /* Footer */
+    .footer-ereschia {
+      background: linear-gradient(180deg, #060a15 0%, #03050a 100%);
+      border-top: 1px solid var(--border-subtle);
+      margin-top: auto;
+    }
+
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: #cbd5e1;
+      font-size: 1.15rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .social-btn:hover {
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      border-color: #60a5fa;
+      color: #ffffff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
+    }
+
+    /* Form Inputs Dark Blue Theme */
+    .form-control, .form-select {
+      background-color: #080e1e;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #f1f5f9;
+      border-radius: 11px;
+    }
+    .form-control:focus, .form-select:focus {
+      background-color: #0b1329;
+      border-color: #3b82f6;
+      color: #fff;
+      box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+    }
+
+    /* Toast Notification */
+    .ereschia-toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ereschia-toast {
+      background: linear-gradient(135deg, #0f1e42 0%, #070d1f 100%);
+      border: 1px solid #3b82f6;
+      border-left: 5px solid #2563eb;
+      color: #f8fafc;
+      padding: 14px 18px;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      min-width: 280px;
+      max-width: 380px;
+      animation: slideInRight 0.3s ease forwards;
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Non-Blocking Toast Container -->
+  <div id="toastContainer" class="ereschia-toast-container"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-ereschia sticky-top py-2.5">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#" onclick="navigateTo('home'); return false;">
+        <span class="brand-badge text-white rounded-3 d-inline-flex align-items-center justify-content-center" style="width:38px;height:38px;">
+          <i class="fa-solid fa-book-open-reader"></i>
+        </span>
+        <span class="brand-logo fs-4">Ereschia</span>
+      </a>
+
+      <button class="navbar-toggler border-primary text-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
+          <li class="nav-item">
+            <a class="nav-link px-3 rounded-3 fw-semibold" id="nav-home" href="#" onclick="navigateTo('home'); return false;">
+              <i class="fa-solid fa-house me-1 text-primary"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3 rounded-3 fw-semibold" id="nav-rankings" href="#" onclick="navigateTo('rankings'); return false;">
+              <i class="fa-solid fa-trophy me-1 text-warning"></i> Top 100 Rankings
+            </a>
+          </li>
+          <li class="nav-item" id="nav-publish-wrapper">
+            <a class="nav-link px-3 rounded-3 fw-semibold" id="nav-publish" href="#" onclick="handlePublishNavClick(); return false;">
+              <i class="fa-solid fa-feather-pointed me-1 text-info"></i> Publish Work
+            </a>
+          </li>
+          <li class="nav-item d-none" id="nav-admin-wrapper">
+            <a class="nav-link px-3 rounded-3 fw-semibold text-warning" id="nav-admin" href="#" onclick="navigateTo('admin'); return false;">
+              <i class="fa-solid fa-shield-halved me-1"></i> Admin Panel
+              <span class="badge bg-danger rounded-pill ms-1" id="adminRequestBadge">0</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Live Prefix Search Box -->
+        <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 me-lg-3 my-2 my-lg-0" style="min-width: 290px; max-width: 440px; width: 100%;">
+          <div class="input-group search-box-group">
+            <select id="searchFilterType" class="form-select border-0 bg-transparent text-info fw-semibold" style="max-width: 112px; font-size: 0.85rem;" onchange="handleLiveSearch()" aria-label="Search filter type">
+              <option value="title" class="bg-dark text-white">Title</option>
+              <option value="artist" class="bg-dark text-white">Artist</option>
+              <option value="genre" class="bg-dark text-white">Genre</option>
+            </select>
+            <span class="input-group-text bg-transparent border-0 text-secondary px-1">|</span>
+            <input type="text" id="liveSearchInput" class="form-control border-0 bg-transparent text-white shadow-none" placeholder="Type prefix (e.g. A)..." oninput="handleLiveSearch()" autocomplete="off" />
+            <button class="btn border-0 text-secondary" type="button" onclick="clearSearch()" title="Clear search">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Account Controls -->
+        <div id="navAccountArea" class="d-flex align-items-center gap-2"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Application Container -->
+  <main class="container py-4 flex-grow-1" id="appRoot">
+    <!-- Dynamic Views Rendered via JS -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-ereschia py-4 mt-5">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-6 text-center text-md-start">
+          <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 mb-1">
+            <span class="brand-badge text-white rounded-2 d-inline-flex align-items-center justify-content-center" style="width:28px;height:28px;font-size:0.85rem;">
+              <i class="fa-solid fa-book-open-reader"></i>
+            </span>
+            <span class="brand-logo fs-5">Ereschia</span>
+          </div>
+          <p class="text-secondary small mb-0">
+            &copy; 2026 Ereschia. All rights reserved. Read & Publish Manga, Manhwa, Manhua, and Comics.
+          </p>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex align-items-center justify-content-center justify-content-md-end gap-2">
+            <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="TikTok" aria-label="TikTok">
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube" aria-label="YouTube">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="https://www.whatsapp.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp" aria-label="WhatsApp">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="X (Twitter)" aria-label="X (Twitter)">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal (Login / Register / Demo Quick Switch) -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-panel border-primary">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-user-astronaut text-primary me-2"></i>Ereschia Account</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="nav nav-pills nav-fill mb-3 p-1 rounded-3" style="background:#060a16;">
+            <li class="nav-item">
+              <button class="nav-link active fw-semibold" id="tab-login-btn" onclick="switchAuthTab('login')">Sign In</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link fw-semibold" id="tab-register-btn" onclick="switchAuthTab('register')">Create Account</button>
+            </li>
+          </ul>
+
+          <!-- Login Form -->
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Email Address</label>
+              <input type="email" id="loginEmail" class="form-control" placeholder="name@ereschia.com" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Password</label>
+              <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required />
+            </div>
+            <button type="submit" class="btn btn-blue-grad w-100 py-2">Sign In to Ereschia</button>
+
+            <div class="mt-3 pt-3 border-top border-secondary border-opacity-25">
+              <p class="small text-secondary mb-2">Quick Demo Accounts (1-Click Login):</p>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-sm btn-outline-warning" onclick="quickLogin('admin@ereschia.com')">
+                  <i class="fa-solid fa-shield-halved me-1"></i>Admin (EreschiaAdmin)
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-info" onclick="quickLogin('creator@ereschia.com')">
+                  <i class="fa-solid fa-palette me-1"></i>Creator (KuroDraws)
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-light" onclick="quickLogin('reader@ereschia.com')">
+                  <i class="fa-solid fa-book me-1"></i>Reader (AriaReader)
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="d-none" onsubmit="handleRegister(event)">
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Username / Artist Name</label>
+              <input type="text" id="regUsername" class="form-control" placeholder="e.g. AkiraArt" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Email Address</label>
+              <input type="email" id="regEmail" class="form-control" placeholder="you@example.com" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Password</label>
+              <input type="password" id="regPassword" class="form-control" placeholder="Create a strong password" required />
+            </div>
+            <button type="submit" class="btn btn-blue-grad w-100 py-2">Create Free Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Creator Permission Request Modal -->
+  <div class="modal fade" id="creatorRequestModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-panel border-info">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-paper-plane text-info me-2"></i>Request Creator Publishing Access</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form onsubmit="submitCreatorRequest(event)">
+          <div class="modal-body">
+            <div class="alert alert-primary bg-primary bg-opacity-10 border-primary text-light small">
+              <i class="fa-solid fa-circle-info me-1 text-info"></i>
+              To maintain quality and safety on <strong>Ereschia</strong>, users must request creator approval from the Website Admin before publishing series. You will receive the Admin's response in your <strong>Mail Inbox</strong>.
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Series Type You Plan to Release</label>
+              <select id="reqWorkType" class="form-select" required>
+                <option value="Manga">Manga</option>
+                <option value="Manhwa">Manhwa</option>
+                <option value="Manhua">Manhua</option>
+                <option value="Comic">Comic</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Portfolio / Pitch Message to Admin</label>
+              <textarea id="reqMessage" class="form-control" rows="3" placeholder="Tell the admin about the comic/manga you want to release..." required></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary border-opacity-25">
+            <button type="button" class="btn btn-glass" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-blue-grad">Send Request to Admin</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Edit Work Modal -->
+  <div class="modal fade" id="workFormModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content glass-panel border-primary">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold" id="workFormModalTitle"><i class="fa-solid fa-wand-magic-sparkles text-primary me-2"></i>Release New Series</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form onsubmit="saveWorkForm(event)">
+          <input type="hidden" id="editWorkId" value="" />
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label class="form-label small text-secondary">Series Title *</label>
+                <input type="text" id="workTitleInput" class="form-control" placeholder="e.g. Astral Sovereign" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small text-secondary">Format / Category *</label>
+                <select id="workTypeInput" class="form-select" required>
+                  <option value="Manga">Manga</option>
+                  <option value="Manhwa">Manhwa</option>
+                  <option value="Manhua">Manhua</option>
+                  <option value="Comic">Comic</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small text-secondary">Primary Genre *</label>
+                <select id="workGenreInput" class="form-select" required>
+                  <option value="Action">Action</option>
+                  <option value="Fantasy">Fantasy</option>
+                  <option value="Romance">Romance</option>
+                  <option value="Sci-Fi">Sci-Fi</option>
+                  <option value="Mystery">Mystery</option>
+                  <option value="Adventure">Adventure</option>
+                  <option value="Drama">Drama</option>
+                  <option value="Horror">Horror</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small text-secondary">Age Recommendation *</label>
+                <select id="workAgeInput" class="form-select" required>
+                  <option value="3+">3+ (All Ages)</option>
+                  <option value="13+" selected>13+ (Teen)</option>
+                  <option value="18+">18+ (Mature / Adult)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small text-secondary">Publication Status</label>
+                <select id="workStatusInput" class="form-select">
+                  <option value="Ongoing">Ongoing</option>
+                  <option value="End">End (Completed)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small text-secondary">Visibility (Default: Private)</label>
+                <select id="workVisibilityInput" class="form-select">
+                  <option value="private" selected>Private (Only You & Admin)</option>
+                  <option value="published">Published (Public Catalog)</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label small text-secondary">Main Cover Image URL *</label>
+                <div class="input-group">
+                  <input type="url" id="workCoverInput" class="form-control" placeholder="https://..." required />
+                  <button type="button" class="btn btn-outline-info" onclick="fillSampleCover()">Use Sample Cover</button>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label small text-secondary">Synopsis / Description</label>
+                <textarea id="workDescInput" class="form-control" rows="2" placeholder="Brief summary of the story..."></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary border-opacity-25">
+            <button type="button" class="btn btn-glass" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-blue-grad">Save Series</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Chapter Modal (Min 4 images, Max 200 images) -->
+  <div class="modal fade" id="addChapterModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content glass-panel border-primary">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-layer-group text-primary me-2"></i>Add New Chapter</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form onsubmit="handleAddChapter(event)">
+          <input type="hidden" id="chapterTargetWorkId" />
+          <div class="modal-body">
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label class="form-label small text-secondary">Chapter Number *</label>
+                <input type="number" step="0.1" id="chapterNumberInput" class="form-control" required />
+              </div>
+              <div class="col-md-8">
+                <label class="form-label small text-secondary">Chapter Title *</label>
+                <input type="text" id="chapterTitleInput" class="form-control" placeholder="e.g. Awakening in the Abyss" required />
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+              <label class="form-label small text-secondary mb-0">
+                Chapter Page Image URLs (1 URL per line — <strong>Min: 4 images, Max: 200 images</strong>)
+              </label>
+              <button type="button" class="btn btn-sm btn-outline-info" onclick="autoFillChapterPages()">
+                <i class="fa-solid fa-magic me-1"></i>Auto-Fill 5 Sample Pages
+              </button>
+            </div>
+            <textarea id="chapterImagesTextarea" class="form-control font-monospace small" rows="7" placeholder="https://example.com/page1.jpg&#10;https://example.com/page2.jpg&#10;https://example.com/page3.jpg&#10;https://example.com/page4.jpg" required></textarea>
+            <div class="d-flex justify-content-between mt-2 small">
+              <span class="text-secondary">Valid image lines detected: <strong id="imageLineCount" class="text-info">0</strong> / 200</span>
+              <span class="text-warning" id="imageCountWarning">Minimum 4 images required</span>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary border-opacity-25">
+            <button type="button" class="btn btn-glass" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-blue-grad">Upload Chapter</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /**
+     * ============================================================================
+     * ERESCHIA PLATFORM ENGINE (Single-File Architecture with LocalStorage Persistence)
+     * Note on PHP Backend Architecture:
+     * In a production PHP/MySQL deployment, the `state` object & `saveState()` methods
+     * map directly to RESTful PHP endpoints (`api/auth.php`, `api/works.php`,
+     * `api/chapters.php`, `api/admin_requests.php`, `api/comments.php`) using PDO.
+     * ============================================================================
+     */
+
+    const STORAGE_KEY = 'ereschia_platform_state_v1';
+
+    // Helper to generate reliable stylized SVG comic/manga cover & page data URLs or clean placeholders
+    function makeCoverUrl(title, bg1, bg2, accent) {
+      return `https://placehold.co/450x600/${bg1}/${accent}?text=${encodeURIComponent(title)}`;
+    }
+
+    function makePageUrl(workTitle, chNum, pageNum, bgHex) {
+      return `https://placehold.co/800x1250/${bgHex}/e2e8f0?text=${encodeURIComponent(workTitle + ' - Ch.' + chNum + ' | Page ' + pageNum)}`;
+    }
+
+    // Default Initial Seed Data
+    const defaultState = {
+      currentUserId: null,
+      users: [
+        {
+          id: 'u-admin',
+          username: 'EreschiaAdmin',
+          email: 'admin@ereschia.com',
+          password: 'admin123',
+          role: 'admin',
+          isApprovedCreator: true,
+          pfp: 'https://placehold.co/150x150/1e3a8a/ffffff?text=ADMIN',
+          show18Plus: false,
+          favorites: ['w-1', 'w-3'],
+          mail: [
+            {
+              id: 'm-1',
+              subject: 'Welcome to Ereschia Administration',
+              body: 'You are logged in as the Lead Website Administrator. You can approve creator publishing requests, adjust age recommendations, and moderate works.',
+              date: '2026-12-10 09:00',
+              read: false
+            }
+          ]
+        },
+        {
+          id: 'u-creator',
+          username: 'KuroDraws',
+          email: 'creator@ereschia.com',
+          password: 'user123',
+          role: 'user',
+          isApprovedCreator: true,
+          pfp: 'https://placehold.co/150x150/2563eb/ffffff?text=KD',
+          show18Plus: false,
+          favorites: ['w-2', 'w-5'],
+          mail: [
+            {
+              id: 'm-2',
+              subject: 'Creator Publishing Request Approved!',
+              body: 'Congratulations KuroDraws! Your request to publish original Manga & Manhwa on Ereschia has been approved by EreschiaAdmin.',
+              date: '2026-12-11 14:30',
+              read: false
+            }
+          ]
+        },
+        {
+          id: 'u-reader',
+          username: 'AriaReader',
+          email: 'reader@ereschia.com',
+          password: 'user123',
+          role: 'user',
+          isApprovedCreator: false,
+          pfp: 'https://placehold.co/150x150/0f172a/60a5fa?text=AR',
+          show18Plus: false,
+          favorites: ['w-1'],
+          mail: [
+            {
+              id: 'm-3',
+              subject: 'Welcome to Ereschia!',
+              body: 'Explore trending Manga, Manhwa, Manhua, and Comics. Want to release your own series? Click "Publish Work" to send a request to the Admin.',
+              date: '2026-12-12 10:15',
+              read: false
+            }
+          ]
+        }
+      ],
+      creatorRequests: [
+        {
+          id: 'req-101',
+          userId: 'u-reader',
+          username: 'AriaReader',
+          workType: 'Manhwa',
+          message: 'Hi Admin! I have prepared a 6-chapter fantasy webtoon called "Azure Eclipse" and would love to publish it on Ereschia.',
+          status: 'pending',
+          createdAt: '2026-12-13 18:20'
+        }
+      ],
+      works: [
+        {
+          id: 'w-1',
+          title: 'Abyssal Monarch of Blue Flame',
+          type: 'Manhwa',
+          genre: 'Action',
+          ageRating: '13+',
+          status: 'Ongoing',
+          visibility: 'published',
+          artistId: 'u-creator',
+          artistName: 'KuroDraws',
+          cover: makeCoverUrl('Abyssal Monarch', '0b193d', '1d4ed8', '60a5fa'),
+          description: 'Betrayed at the edge of the Astral Rift, a fallen knight awakens the forbidden Azure Flame to conquer the ten spires.',
+          weeklyReads: 14820,
+          ratings: [5, 5, 5, 4, 5],
+          chapters: [
+            {
+              id: 'ch-101',
+              number: 1,
+              title: 'The Azure Awakening',
+              createdAt: '2026-12-08',
+              images: [
+                makePageUrl('Abyssal Monarch', 1, 1, '0a1329'),
+                makePageUrl('Abyssal Monarch', 1, 2, '0f1d3d'),
+                makePageUrl('Abyssal Monarch', 1, 3, '132754'),
+                makePageUrl('Abyssal Monarch', 1, 4, '091124')
+              ],
+              comments: [
+                { id: 'c-1', user: 'AriaReader', pfp: 'https://placehold.co/80x80/0f172a/60a5fa?text=AR', text: 'The blue flame art style is insane! Instant favorite.', date: '2026-12-09 12:10' }
+              ]
+            },
+            {
+              id: 'ch-102',
+              number: 2,
+              title: 'First Spire Trial',
+              createdAt: '2026-12-11',
+              images: [
+                makePageUrl('Abyssal Monarch', 2, 1, '0b1530'),
+                makePageUrl('Abyssal Monarch', 2, 2, '102047'),
+                makePageUrl('Abyssal Monarch', 2, 3, '162b5c'),
+                makePageUrl('Abyssal Monarch', 2, 4, '0a1226')
+              ],
+              comments: []
+            }
+          ]
+        },
+        {
+          id: 'w-2',
+          title: 'Aether Blade Chronicles',
+          type: 'Manga',
+          genre: 'Fantasy',
+          ageRating: '13+',
+          status: 'Ongoing',
+          visibility: 'published',
+          artistId: 'u-admin',
+          artistName: 'EreschiaAdmin',
+          cover: makeCoverUrl('Aether Blade', '081226', '2563eb', '93c5fd'),
+          description: 'In a sky-archipelago powered by starlight crystals, a young smith forges a blade capable of slicing fate.',
+          weeklyReads: 12350,
+          ratings: [5, 5, 4, 5],
+          chapters: [
+            {
+              id: 'ch-201',
+              number: 1,
+              title: 'Starfall Forging',
+              createdAt: '2026-12-09',
+              images: [
+                makePageUrl('Aether Blade', 1, 1, '0a1329'),
+                makePageUrl('Aether Blade', 1, 2, '0e1b38'),
+                makePageUrl('Aether Blade', 1, 3, '14264d'),
+                makePageUrl('Aether Blade', 1, 4, '081021')
+              ],
+              comments: []
+            }
+          ]
+        },
+        {
+          id: 'w-3',
+          title: 'Celestial Jade Sovereign',
+          type: 'Manhua',
+          genre: 'Adventure',
+          ageRating: '13+',
+          status: 'Ongoing',
+          visibility: 'published',
+          artistId: 'u-creator',
+          artistName: 'KuroDraws',
+          cover: makeCoverUrl('Celestial Jade', '07192e', '0284c7', '38bdf8'),
+          description: 'Cultivating across nine immortal realms with an ancient sapphire talisman.',
+          weeklyReads: 11290,
+          ratings: [5, 4, 5, 4, 5],
+          chapters: [
+            {
+              id: 'ch-301',
+              number: 1,
+              title: 'Sapphire Meridian',
+              createdAt: '2026-12-10',
+              images: [
+                makePageUrl('Celestial Jade', 1, 1, '07192e'),
+                makePageUrl('Celestial Jade', 1, 2, '0c2542'),
+                makePageUrl('Celestial Jade', 1, 3, '103157'),
+                makePageUrl('Celestial Jade', 1, 4, '061426')
+              ],
+              comments: []
+            }
+          ]
+        },
+        {
+          id: 'w-4',
+          title: 'Neon Sentinel: Midnight Watch',
+          type: 'Comic',
+          genre: 'Sci-Fi',
+          ageRating: '13+',
+          status: 'End',
+          visibility: 'published',
+          artistId: 'u-admin',
+          artistName: 'EreschiaAdmin',
+          cover: makeCoverUrl('Neon Sentinel', '090d1f', '1d4ed8', '38bdf8'),
+          description: 'Cybernetic vigilantes protect New Cobalt City from rogue AI syndicates.',
+          weeklyReads: 9840,
+          ratings: [4, 5, 4, 5],
+          chapters: [
+            {
+              id: 'ch-401',
+              number: 1,
+              title: 'Rain Over Sector 9',
+              createdAt: '2026-12-07',
+              images: [
+                makePageUrl('Neon Sentinel', 1, 1, '090d1f'),
+                makePageUrl('Neon Sentinel', 1, 2, '11193b'),
+                makePageUrl('Neon Sentinel', 1, 3, '172352'),
+                makePageUrl('Neon Sentinel', 1, 4, '070b1a')
+              ],
+              comments: []
+            }
+          ]
+        },
+        {
+          id: 'w-5',
+          title: 'Astral Academy Sprouts',
+          type: 'Manga',
+          genre: 'Fantasy',
+          ageRating: '3+',
+          status: 'Ongoing',
+          visibility: 'published',
+          artistId: 'u-creator',
+          artistName: 'KuroDraws',
+          cover: makeCoverUrl('Astral Sprouts', '0d2447', '3b82f6', 'ffffff'),
+          description: 'A heartwarming all-ages adventure of young star-mages and their cloud-dragon companions.',
+          weeklyReads: 8650,
+          ratings: [5, 5, 5, 5],
+          chapters: [
+            {
+              id: 'ch-501',
+              number: 1,
+              title: 'First Flight Lesson',
+              createdAt: '2026-12-12',
+              images: [
+                makePageUrl('Astral Sprouts', 1, 1, '0d2447'),
+                makePageUrl('Astral Sprouts', 1, 2, '133261'),
+                makePageUrl('Astral Sprouts', 1, 3, '183e78'),
+                makePageUrl('Astral Sprouts', 1, 4, '0b1e3b')
+              ],
+              comments: []
+            }
+          ]
+        },
+        {
+          id: 'w-6',
+          title: 'Crimson Nocturne Requiem',
+          type: 'Manhwa',
+          genre: 'Horror',
+          ageRating: '18+',
+          status: 'Ongoing',
+          visibility: 'published',
+          artistId: 'u-creator',
+          artistName: 'KuroDraws',
+          cover: makeCoverUrl('Crimson Nocturne (18+)', '1a0918', '991b1b', 'fca5a5'),
+          description: 'A dark mature gothic thriller set in an aristocratic vampire court. (Visible when 18+ is enabled in Profile Settings).',
+          weeklyReads: 13400,
+          ratings: [5, 5, 4, 5, 5],
+          chapters: [
+            {
+              id: 'ch-601',
+              number: 1,
+              title: 'Blood Moon Banquet',
+              createdAt: '2026-12-12',
+              images: [
+                makePageUrl('Crimson Nocturne', 1, 1, '1a0918'),
+                makePageUrl('Crimson Nocturne', 1, 2, '2b0f28'),
+                makePageUrl('Crimson Nocturne', 1, 3, '3b1336'),
+                makePageUrl('Crimson Nocturne', 1, 4, '140713')
+              ],
+              comments: []
+            }
+          ]
+        }
+      ]
+    };
+
+    // Load or initialize application state
+    let state = loadState();
+    let currentRoute = { view: 'home', workId: null, chapterId: null, rankingTab: 'All', profileTab: 'favorites' };
+    let searchQuery = '';
+    let searchFilter = 'title';
+    let lastScrollY = window.scrollY;
+    let scrollDirection = 'down';
+
+    window.addEventListener('scroll', () => {
+      const currentY = window.scrollY;
+      scrollDirection = currentY >= lastScrollY ? 'down' : 'up';
+      lastScrollY = currentY;
+    }, { passive: true });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultState));
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        console.error('Storage load failed, using default state:', e);
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Storage save failed:', e);
+      }
+    }
+
+    function getCurrentUser() {
+      if (!state.currentUserId) return null;
+      return state.users.find(u => u.id === state.currentUserId) || null;
+    }
+
+    function is18PlusAllowed() {
+      const user = getCurrentUser();
+      return user ? Boolean(user.show18Plus) : false;
+    }
+
+    function getAverageRating(work) {
+      if (!work.ratings || work.ratings.length === 0) return 0;
+      const sum = work.ratings.reduce((a, b) => a + b, 0);
+      return Number((sum / work.ratings.length).toFixed(2));
+    }
+
+    function showToast(title, message, icon = 'fa-circle-check') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'ereschia-toast';
+      el.innerHTML = `
+        <div class="d-flex align-items-start gap-2">
+          <i class="fa-solid ${icon} text-info mt-1"></i>
+          <div>
+            <div class="fw-bold small">${escapeHtml(title)}</div>
+            <div class="text-secondary small">${escapeHtml(message)}</div>
+          </div>
+        </div>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(30px)';
+        el.style.transition = 'all 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Filter works by visibility (public vs private owner/admin) and 18+ age setting
+    function getAccessibleWorks(includePrivateForOwner = false) {
+      const user = getCurrentUser();
+      const allow18 = is18PlusAllowed();
+
+      return state.works.filter(w => {
+        // Age check: default only shows 3+ and 13+
+        if (w.ageRating === '18+' && !allow18) {
+          // Allow creator/admin to see their own 18+ in management if needed, otherwise hide on public lists
+          if (!includePrivateForOwner) return false;
+          if (!user || (user.role !== 'admin' && w.artistId !== user.id)) return false;
+        }
+
+        // Visibility check
+        if (w.visibility === 'published') return true;
+        if (includePrivateForOwner && user && (user.role === 'admin' || w.artistId === user.id)) {
+          return true;
+        }
+        return false;
+      });
+    }
+
+    // =========================================================================
+    // NAVIGATION & HEADER UI
+    // =========================================================================
+    function updateNavbar() {
+      const user = getCurrentUser();
+      const navAccountArea = document.getElementById('navAccountArea');
+      const adminWrapper = document.getElementById('nav-admin-wrapper');
+      const adminBadge = document.getElementById('adminRequestBadge');
+
+      // Active link highlight
+      ['home', 'rankings', 'publish', 'admin'].forEach(key => {
+        const el = document.getElementById(`nav-${key}`);
+        if (el) {
+          el.classList.toggle('btn-glass', currentRoute.view === key);
+          el.classList.toggle('active', currentRoute.view === key);
+        }
+      });
+
+      if (user && user.role === 'admin') {
+        adminWrapper.classList.remove('d-none');
+        const pendingCount = state.creatorRequests.filter(r => r.status === 'pending').length;
+        adminBadge.textContent = pendingCount;
+      } else {
+        adminWrapper.classList.add('d-none');
+      }
+
+      if (!user) {
+        navAccountArea.innerHTML = `
+          <button class="btn btn-glass btn-sm px-3 py-2" onclick="openAuthModal('login')">
+            <i class="fa-solid fa-right-to-bracket me-1"></i> Sign In
+          </button>
+          <button class="btn btn-blue-grad btn-sm px-3 py-2" onclick="openAuthModal('register')">
+            Join Free
+          </button>
+        `;
+      } else {
+        const unreadMail = (user.mail || []).filter(m => !m.read).length;
+        navAccountArea.innerHTML = `
+          <button class="btn btn-glass btn-sm position-relative px-2.5 py-2" onclick="navigateTo('profile', { profileTab: 'mail' })" title="Mail Inbox">
+            <i class="fa-solid fa-envelope text-info"></i>
+            ${unreadMail > 0 ? `<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">${unreadMail}</span>` : ''}
+          </button>
+          <div class="dropdown">
+            <button class="btn btn-glass btn-sm dropdown-toggle d-flex align-items-center gap-2 py-1.5 px-2.5" type="button" data-bs-toggle="dropdown">
+              <img src="${escapeHtml(user.pfp)}" onerror="this.src='https://placehold.co/80x80/1d4ed8/fff?text=U'" class="rounded-circle object-fit-cover" width="26" height="26" alt="PFP" />
+              <span class="fw-semibold small">${escapeHtml(user.username)}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end glass-panel border-primary mt-2">
+              <li><a class="dropdown-item text-light" href="#" onclick="navigateTo('profile', { profileTab: 'favorites' }); return false;"><i class="fa-solid fa-user me-2 text-primary"></i>My Profile & Favorites</a></li>
+              <li><a class="dropdown-item text-light" href="#" onclick="navigateTo('profile', { profileTab: 'works' }); return false;"><i class="fa-solid fa-book-bookmark me-2 text-info"></i>My Series</a></li>
+              <li><a class="dropdown-item text-light" href="#" onclick="navigateTo('profile', { profileTab: 'mail' }); return false;"><i class="fa-solid fa-envelope me-2 text-warning"></i>Mail Inbox (${unreadMail})</a></li>
+              <li><a class="dropdown-item text-light" href="#" onclick="navigateTo('profile', { profileTab: 'settings' }); return false;"><i class="fa-solid fa-gear me-2 text-secondary"></i>18+ & Account Settings</a></li>
+              <li><hr class="dropdown-divider border-secondary border-opacity-25"></li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logoutUser(); return false;"><i class="fa-solid fa-right-from-bracket me-2"></i>Sign Out</a></li>
+            </ul>
+          </div>
+        `;
+      }
+    }
+
+    function navigateTo(view, params = {}) {
+      currentRoute = { ...currentRoute, view, ...params };
+      if (view !== 'search') {
+        // Keep search input clean if navigating away manually
+      }
+      updateNavbar();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // LIVE PREFIX SEARCH (Title, Artist, or Genre)
+    // =========================================================================
+    function handleLiveSearch() {
+      const inputEl = document.getElementById('liveSearchInput');
+      const filterEl = document.getElementById('searchFilterType');
+      searchQuery = inputEl.value.trim();
+      searchFilter = filterEl.value;
+
+      if (searchQuery.length > 0) {
+        currentRoute.view = 'search';
+        updateNavbar();
+        renderApp();
+      } else if (currentRoute.view === 'search') {
+        navigateTo('home');
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById('liveSearchInput').value = '';
+      searchQuery = '';
+      if (currentRoute.view === 'search') {
+        navigateTo('home');
+      }
+    }
+
+    function getPrefixSearchResults() {
+      const q = searchQuery.toLowerCase();
+      const accessible = getAccessibleWorks(false);
+      if (!q) return accessible;
+
+      return accessible.filter(work => {
+        if (searchFilter === 'title') {
+          return work.title.toLowerCase().startsWith(q);
+        } else if (searchFilter === 'artist') {
+          return work.artistName.toLowerCase().startsWith(q);
+        } else if (searchFilter === 'genre') {
+          return work.genre.toLowerCase().startsWith(q);
+        }
+        return false;
+      });
+    }
+
+    // =========================================================================
+    // INTERACTIVE WORK CARD & CLICK BORDER ANIMATION
+    // =========================================================================
+    function handleWorkCardClick(cardEl, workId) {
+      if (cardEl) {
+        cardEl.classList.add('card-clicked');
+      }
+      setTimeout(() => {
+        navigateTo('detail', { workId });
+      }, 280);
+    }
+
+    function renderWorkCard(work, extraBadgeHtml = '') {
+      const avg = getAverageRating(work);
+      const ageClass = work.ageRating === '3+' ? 'badge-age-3' : (work.ageRating === '18+' ? 'badge-age-18' : 'badge-age-13');
+      const statusBadge = work.status === 'End'
+        ? '<span class="badge bg-secondary bg-opacity-75">End</span>'
+        : '<span class="badge bg-primary bg-opacity-75">Ongoing</span>';
+
+      return `
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 scroll-reveal">
+          <div class="work-card" onclick="handleWorkCardClick(this, '${work.id}')">
+            <div class="cover-wrapper">
+              <img src="${escapeHtml(work.cover)}" onerror="this.src='https://placehold.co/450x600/0f172a/3b82f6?text=Ereschia'" alt="${escapeHtml(work.title)}" loading="lazy" />
+              <div class="position-absolute top-0 start-0 p-2 d-flex flex-wrap gap-1">
+                <span class="badge badge-type">${escapeHtml(work.type)}</span>
+                <span class="badge ${ageClass}">${escapeHtml(work.ageRating)}</span>
+              </div>
+              ${extraBadgeHtml ? `<div class="position-absolute top-0 end-0 p-2">${extraBadgeHtml}</div>` : ''}
+              <div class="position-absolute bottom-0 start-0 end-0 p-2" style="background: linear-gradient(to top, rgba(5,8,17,0.95), transparent);">
+                <div class="d-flex justify-content-between align-items-center small">
+                  <span class="text-warning fw-bold"><i class="fa-solid fa-star me-1"></i>${avg > 0 ? avg : 'New'}</span>
+                  ${statusBadge}
+                </div>
+              </div>
+            </div>
+            <div class="p-2.5 d-flex flex-column flex-grow-1 justify-content-between">
+              <div>
+                <h6 class="fw-bold text-light mb-1 text-truncate" title="${escapeHtml(work.title)}">${escapeHtml(work.title)}</h6>
+                <div class="small text-info text-truncate mb-1">
+                  <i class="fa-solid fa-paintbrush me-1 small"></i>${escapeHtml(work.artistName)}
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-1 border-top border-secondary border-opacity-25 small text-secondary">
+                <span>${escapeHtml(work.genre)}</span>
+                <span class="text-light fw-semibold">${work.chapters.length} Ch</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL OBSERVER (Fade-In Up on scroll down, Fade-Out Down on scroll up)
+    // =========================================================================
+    let revealObserver = null;
+    function initScrollReveal() {
+      if (revealObserver) {
+        revealObserver.disconnect();
+      }
+      const elements = document.querySelectorAll('.scroll-reveal');
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            // When scrolling back up and element leaves viewport below, fade out & slide down
+            if (scrollDirection === 'up' && entry.boundingClientRect.top > 0) {
+              entry.target.classList.remove('is-visible');
+            }
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -30px 0px'
+      });
+
+      elements.forEach(el => revealObserver.observe(el));
+    }
+
+    // =========================================================================
+    // MAIN VIEW ROUTER
+    // =========================================================================
+    function renderApp() {
+      const root = document.getElementById('appRoot');
+      switch (currentRoute.view) {
+        case 'home':
+          root.innerHTML = renderHomeView();
+          break;
+        case 'search':
+          root.innerHTML = renderSearchView();
+          break;
+        case 'rankings':
+          root.innerHTML = renderRankingsView();
+          break;
+        case 'detail':
+          root.innerHTML = renderWorkDetailView(currentRoute.workId);
+          break;
+        case 'reader':
+          root.innerHTML = renderReaderView(currentRoute.workId, currentRoute.chapterId);
+          break;
+        case 'profile':
+          root.innerHTML = renderProfileView();
+          break;
+        case 'admin':
+          root.innerHTML = renderAdminView();
+          break;
+        default:
+          root.innerHTML = renderHomeView();
+      }
+      initScrollReveal();
+    }
+
+    // =========================================================================
+    // 1. HOME VIEW (Hero + Weekly Trending + Latest Catalog)
+    // =========================================================================
+    function renderHomeView() {
+      const accessible = getAccessibleWorks(false);
+      // Trending sorted by weeklyReads (last 7 days)
+      const trendingWorks = [...accessible].sort((a, b) => b.weeklyReads - a.weeklyReads).slice(0, 6);
+      const latestWorks = [...accessible].reverse();
+      const allow18 = is18PlusAllowed();
+
+      return `
+        <!-- Hero Banner -->
+        <section class="hero-section p-4 p-md-5 mb-5 scroll-reveal is-visible">
+          <div class="row align-items-center gy-4">
+            <div class="col-lg-7">
+              <span class="badge bg-primary bg-opacity-25 text-info border border-primary px-3 py-2 rounded-pill mb-3">
+                <i class="fa-solid fa-bolt me-1"></i> Ereschia Digital Publishing Universe
+              </span>
+              <h1 class="display-5 fw-extrabold text-white mb-3">
+                Discover & Release Epic <span class="text-info">Manga, Manhwa, Manhua</span> & Comics
+              </h1>
+              <p class="lead text-secondary mb-4">
+                Read weekly chart-topping stories, rate your favorite creators, discuss chapters live, or apply to publish your own original series.
+              </p>
+              <div class="d-flex flex-wrap gap-3">
+                <button class="btn btn-blue-grad px-4 py-2.5" onclick="navigateTo('rankings')">
+                  <i class="fa-solid fa-trophy me-2 text-warning"></i>Explore Top 100
+                </button>
+                <button class="btn btn-glass px-4 py-2.5" onclick="handlePublishNavClick()">
+                  <i class="fa-solid fa-feather-pointed me-2 text-info"></i>Release Your Series
+                </button>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="glass-panel p-3 p-md-4 border-primary border-opacity-50">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="fw-bold text-info"><i class="fa-solid fa-fire me-2 text-warning"></i>Platform Live Stats</span>
+                  <span class="badge ${allow18 ? 'bg-danger' : 'bg-primary'}">${allow18 ? '3+ / 13+ / 18+ Active' : 'Safe Mode (3+ & 13+)'}</span>
+                </div>
+                <div class="row g-2 text-center">
+                  <div class="col-4">
+                    <div class="p-2.5 rounded-3" style="background:rgba(6,10,22,0.7);">
+                      <div class="fs-4 fw-bold text-white">${accessible.length}</div>
+                      <div class="small text-secondary">Active Series</div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="p-2.5 rounded-3" style="background:rgba(6,10,22,0.7);">
+                      <div class="fs-4 fw-bold text-info">${accessible.reduce((s, w) => s + w.chapters.length, 0)}</div>
+                      <div class="small text-secondary">Chapters</div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="p-2.5 rounded-3" style="background:rgba(6,10,22,0.7);">
+                      <div class="fs-4 fw-bold text-warning">Top 100</div>
+                      <div class="small text-secondary">Leaderboards</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-3 small text-secondary text-center">
+                  <i class="fa-solid fa-shield-cat me-1 text-primary"></i>
+                  ${allow18 ? '18+ Mature filter is currently enabled in your Profile.' : '18+ content is hidden by default. Enable it in Profile Settings.'}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Trending This Week Section -->
+        <section class="mb-5">
+          <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 scroll-reveal">
+            <div>
+              <h3 class="fw-bold mb-1"><i class="fa-solid fa-fire-flame-curved text-warning me-2"></i>Trending This Week</h3>
+              <p class="text-secondary small mb-0">Ranked by highest reader activity over the past 7 days</p>
+            </div>
+            <button class="btn btn-sm btn-glass" onclick="navigateTo('rankings')">View Full Top 100 <i class="fa-solid fa-arrow-right ms-1"></i></button>
+          </div>
+          <div class="row g-3">
+            ${trendingWorks.map((w, idx) => renderWorkCard(w, `<span class="badge bg-dark bg-opacity-90 border border-warning text-warning"><i class="fa-solid fa-eye me-1"></i>${(w.weeklyReads / 1000).toFixed(1)}k</span>`)).join('')}
+          </div>
+        </section>
+
+        <!-- All Available Series Section -->
+        <section class="mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 scroll-reveal">
+            <div>
+              <h3 class="fw-bold mb-1"><i class="fa-solid fa-layer-group text-primary me-2"></i>Latest Releases & Catalog</h3>
+              <p class="text-secondary small mb-0">Click any series card to inspect chapters, rate, and read</p>
+            </div>
+          </div>
+          <div class="row g-3">
+            ${latestWorks.map(w => renderWorkCard(w)).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 2. LIVE PREFIX SEARCH VIEW
+    // =========================================================================
+    function renderSearchView() {
+      const results = getPrefixSearchResults();
+      const filterLabel = searchFilter === 'title' ? 'Title' : (searchFilter === 'artist' ? 'Artist' : 'Genre');
+
+      return `
+        <div class="glass-panel p-4 mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+              <h4 class="fw-bold mb-1">
+                <i class="fa-solid fa-magnifying-glass text-info me-2"></i>
+                Prefix Search Results for "<span class="text-primary">${escapeHtml(searchQuery)}</span>"
+              </h4>
+              <p class="text-secondary small mb-0">
+                Matching works where <strong>${filterLabel}</strong> starts with "<strong>${escapeHtml(searchQuery)}</strong>" (${results.length} found)
+              </p>
+            </div>
+            <button class="btn btn-glass btn-sm" onclick="clearSearch()">
+              <i class="fa-solid fa-arrow-left me-1"></i>Back to Home
+            </button>
+          </div>
+        </div>
+
+        ${results.length === 0 ? `
+          <div class="glass-panel p-5 text-center">
+            <i class="fa-solid fa-compass fa-3x text-secondary mb-3"></i>
+            <h5>No series found starting with "${escapeHtml(searchQuery)}" in ${filterLabel}</h5>
+            <p class="text-secondary small">Try switching the filter dropdown (Title / Artist / Genre) or check your 18+ filter settings in Profile.</p>
+          </div>
+        ` : `
+          <div class="row g-3">
+            ${results.map(w => renderWorkCard(w)).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    // =========================================================================
+    // 3. TOP 100 LEADERBOARDS VIEW (All, Manga, Manhwa, Manhua, Comic)
+    // =========================================================================
+    function renderRankingsView() {
+      const tab = currentRoute.rankingTab || 'All';
+      const categories = ['All', 'Manga', 'Manhwa', 'Manhua', 'Comic'];
+      let works = getAccessibleWorks(false);
+
+      if (tab !== 'All') {
+        works = works.filter(w => w.type.toLowerCase() === tab.toLowerCase());
+      }
+
+      // Sort by highest rating, then weeklyReads, limit to Top 100
+      const ranked = [...works]
+        .sort((a, b) => {
+          const diff = getAverageRating(b) - getAverageRating(a);
+          return diff !== 0 ? diff : b.weeklyReads - a.weeklyReads;
+        })
+        .slice(0, 100);
+
+      return `
+        <div class="glass-panel p-4 mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div>
+              <h2 class="fw-bold mb-1"><i class="fa-solid fa-crown text-warning me-2"></i>Top 100 Highest Rated Leaderboard</h2>
+              <p class="text-secondary small mb-0">Official Ereschia rankings based on community star ratings</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              ${categories.map(cat => `
+                <button class="btn btn-sm ${tab === cat ? 'btn-blue-grad' : 'btn-glass'} px-3 py-2"
+                        onclick="navigateTo('rankings', { rankingTab: '${cat}' })">
+                  ${cat === 'All' ? 'All Formats' : cat + ' Only'}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column gap-3">
+          ${ranked.length === 0 ? `
+            <div class="glass-panel p-5 text-center text-secondary">
+              No ranked works available in this category yet.
+            </div>
+          ` : ranked.map((work, index) => {
+            const rank = index + 1;
+            const rankClass = rank === 1 ? 'rank-1' : (rank === 2 ? 'rank-2' : (rank === 3 ? 'rank-3' : 'rank-other'));
+            const avg = getAverageRating(work);
+            const ageClass = work.ageRating === '3+' ? 'badge-age-3' : (work.ageRating === '18+' ? 'badge-age-18' : 'badge-age-13');
+
+            return `
+              <div class="work-card p-3 flex-row align-items-center gap-3 scroll-reveal" onclick="handleWorkCardClick(this, '${work.id}')">
+                <div class="rank-medal ${rankClass} flex-shrink-0">#${rank}</div>
+                <img src="${escapeHtml(work.cover)}" onerror="this.src='https://placehold.co/100x140/0f172a/3b82f6?text=Cover'" class="rounded-3 object-fit-cover flex-shrink-0" width="64" height="86" alt="${escapeHtml(work.title)}" />
+                <div class="flex-grow-1 min-width-0">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                    <h5 class="fw-bold mb-0 text-truncate">${escapeHtml(work.title)}</h5>
+                    <span class="badge badge-type">${escapeHtml(work.type)}</span>
+                    <span class="badge ${ageClass}">${escapeHtml(work.ageRating)}</span>
+                    <span class="badge ${work.status === 'End' ? 'bg-secondary' : 'bg-primary'}">${escapeHtml(work.status)}</span>
+                  </div>
+                  <div class="small text-secondary mb-1">
+                    By <span class="text-info fw-semibold">${escapeHtml(work.artistName)}</span> &bull; Genre: <span class="text-light">${escapeHtml(work.genre)}</span> &bull; ${work.chapters.length} Chapters
+                  </div>
+                  <div class="small text-secondary d-none d-md-block text-truncate">${escapeHtml(work.description)}</div>
+                </div>
+                <div class="text-end flex-shrink-0">
+                  <div class="fs-5 fw-bold text-warning"><i class="fa-solid fa-star me-1"></i>${avg.toFixed(2)}</div>
+                  <div class="small text-secondary">${work.ratings.length} votes</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. WORK DETAIL VIEW (Metadata, Creator/Admin Controls, Ratings, Chapters)
+    // =========================================================================
+    function renderWorkDetailView(workId) {
+      const work = state.works.find(w => w.id === workId);
+      if (!work) {
+        return `<div class="glass-panel p-5 text-center"><h4>Series not found.</h4><button class="btn btn-blue-grad mt-3" onclick="navigateTo('home')">Return Home</button></div>`;
+      }
+
+      const user = getCurrentUser();
+      const isOwner = user && user.id === work.artistId;
+      const isAdmin = user && user.role === 'admin';
+      const canEdit = isOwner || isAdmin;
+      const isFavorited = user && user.favorites.includes(work.id);
+      const avg = getAverageRating(work);
+      const ageClass = work.ageRating === '3+' ? 'badge-age-3' : (work.ageRating === '18+' ? 'badge-age-18' : 'badge-age-13');
+
+      return `
+        <div class="mb-3">
+          <button class="btn btn-glass btn-sm" onclick="navigateTo('home')">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back to Catalog
+          </button>
+        </div>
+
+        <div class="glass-panel p-4 mb-4">
+          <div class="row g-4">
+            <div class="col-md-4 col-lg-3 text-center">
+              <img src="${escapeHtml(work.cover)}" onerror="this.src='https://placehold.co/450x600/0f172a/3b82f6?text=Cover'" class="img-fluid rounded-4 shadow-lg border border-primary border-opacity-25" alt="${escapeHtml(work.title)}" />
+            </div>
+            <div class="col-md-8 col-lg-9 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <span class="badge badge-type px-3 py-1.5">${escapeHtml(work.type)}</span>
+                  <span class="badge ${ageClass} px-3 py-1.5">Age ${escapeHtml(work.ageRating)}</span>
+                  <span class="badge ${work.status === 'End' ? 'bg-secondary' : 'bg-primary'} px-3 py-1.5">${escapeHtml(work.status)}</span>
+                  <span class="badge ${work.visibility === 'published' ? 'bg-success' : 'bg-warning text-dark'} px-3 py-1.5">
+                    <i class="fa-solid ${work.visibility === 'published' ? 'fa-globe' : 'fa-lock'} me-1"></i>
+                    ${work.visibility === 'published' ? 'Published' : 'Private Draft'}
+                  </span>
+                </div>
+
+                <h1 class="fw-extrabold text-white mb-2">${escapeHtml(work.title)}</h1>
+                <p class="text-info fw-semibold mb-3">
+                  <i class="fa-solid fa-paintbrush me-1"></i> Artist / Creator: ${escapeHtml(work.artistName)}
+                  <span class="text-secondary mx-2">|</span>
+                  <i class="fa-solid fa-tag me-1"></i> Genre: <span class="text-light">${escapeHtml(work.genre)}</span>
+                  <span class="text-secondary mx-2">|</span>
+                  <i class="fa-solid fa-book-open me-1"></i> Chapters: <span class="text-light">${work.chapters.length}</span>
+                </p>
+
+                <p class="text-secondary mb-4">${escapeHtml(work.description || 'No description provided.')}</p>
+
+                <!-- Rating & Favorite Bar -->
+                <div class="d-flex flex-wrap align-items-center gap-3 p-3 rounded-4 mb-3" style="background: rgba(6,10,22,0.75); border: 1px solid rgba(59,130,246,0.2);">
+                  <div>
+                    <div class="small text-secondary">Community Rating</div>
+                    <div class="fs-4 fw-bold text-warning">
+                      <i class="fa-solid fa-star me-1"></i>${avg.toFixed(2)} <span class="fs-6 text-secondary fw-normal">(${work.ratings.length} ratings)</span>
+                    </div>
+                  </div>
+                  <div class="vr bg-secondary d-none d-sm-block"></div>
+                  <div>
+                    <div class="small text-secondary mb-1">Rate this Series:</div>
+                    <div class="d-flex gap-1">
+                      ${[1, 2, 3, 4, 5].map(star => `
+                        <i class="fa-solid fa-star star-btn ${star <= Math.round(avg) ? 'active' : ''}" onclick="rateWork('${work.id}', ${star})" title="Rate ${star} Stars"></i>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div class="ms-sm-auto">
+                    <button class="btn ${isFavorited ? 'btn-danger' : 'btn-glass'} px-3 py-2" onclick="toggleFavorite('${work.id}')">
+                      <i class="fa-${isFavorited ? 'solid' : 'regular'} fa-heart me-1"></i>
+                      ${isFavorited ? 'Favorited' : 'Like / Favorite'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Creator & Admin Management Controls -->
+              ${canEdit ? `
+                <div class="p-3 rounded-4 border border-info border-opacity-50" style="background: rgba(15, 31, 71, 0.45);">
+                  <div class="small fw-bold text-info mb-2">
+                    <i class="fa-solid fa-sliders me-1"></i> ${isAdmin && !isOwner ? 'Admin Moderation Controls' : 'Creator Management Controls'}
+                  </div>
+                  <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <button class="btn btn-blue-grad btn-sm" onclick="openAddChapterModal('${work.id}')">
+                      <i class="fa-solid fa-plus me-1"></i> Add Chapter (4–200 Pages)
+                    </button>
+                    <button class="btn btn-glass btn-sm" onclick="openEditWorkModal('${work.id}')">
+                      <i class="fa-solid fa-pen-to-square me-1"></i> Edit Details
+                    </button>
+                    <button class="btn btn-sm ${work.visibility === 'published' ? 'btn-outline-warning' : 'btn-success'}" onclick="toggleWorkVisibility('${work.id}')">
+                      <i class="fa-solid ${work.visibility === 'published' ? 'fa-eye-slash' : 'fa-upload'} me-1"></i>
+                      ${work.visibility === 'published' ? 'Set Private' : 'Publish Now'}
+                    </button>
+                    <button class="btn btn-sm btn-outline-info" onclick="toggleWorkStatus('${work.id}')">
+                      Status: ${work.status} (Switch to ${work.status === 'Ongoing' ? 'End' : 'Ongoing'})
+                    </button>
+                    ${isAdmin ? `
+                      <div class="d-inline-flex align-items-center gap-1 ms-auto">
+                        <label class="small text-warning fw-semibold">Admin Age:</label>
+                        <select class="form-select form-select-sm" style="width:auto;" onchange="adminChangeAgeRating('${work.id}', this.value)">
+                          <option value="3+" ${work.ageRating === '3+' ? 'selected' : ''}>3+</option>
+                          <option value="13+" ${work.ageRating === '13+' ? 'selected' : ''}>13+</option>
+                          <option value="18+" ${work.ageRating === '18+' ? 'selected' : ''}>18+</option>
+                        </select>
+                        <button class="btn btn-sm btn-danger ms-1" onclick="adminDeleteWork('${work.id}')">
+                          <i class="fa-solid fa-trash me-1"></i>Delete Work
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter List -->
+        <div class="glass-panel p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold mb-0"><i class="fa-solid fa-list-ol text-primary me-2"></i>Chapters (${work.chapters.length})</h4>
+            ${work.chapters.length > 0 ? `
+              <button class="btn btn-blue-grad btn-sm" onclick="openChapterReader('${work.id}', '${work.chapters[0].id}')">
+                Read First Chapter <i class="fa-solid fa-play ms-1"></i>
+              </button>
+            ` : ''}
+          </div>
+
+          ${work.chapters.length === 0 ? `
+            <div class="text-center py-5 text-secondary">
+              <i class="fa-regular fa-folder-open fa-2x mb-2"></i>
+              <p class="mb-0">No chapters uploaded yet. ${canEdit ? 'Click "Add Chapter" above to upload pages (4 to 200 images).' : 'Check back soon!'}</p>
+            </div>
+          ` : `
+            <div class="list-group list-group-flush rounded-3 overflow-hidden">
+              ${work.chapters.map(ch => `
+                <button type="button" class="list-group-item list-group-item-action bg-transparent text-light border-secondary border-opacity-25 d-flex justify-content-between align-items-center py-3 px-3"
+                        onclick="openChapterReader('${work.id}', '${ch.id}')">
+                  <div>
+                    <span class="badge bg-primary me-2">Ch. ${ch.number}</span>
+                    <span class="fw-semibold">${escapeHtml(ch.title)}</span>
+                    <span class="small text-secondary ms-2">(${ch.images.length} pages)</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-3 small text-secondary">
+                    <span><i class="fa-regular fa-comment me-1"></i>${(ch.comments || []).length}</span>
+                    <span>${escapeHtml(ch.createdAt)}</span>
+                    <i class="fa-solid fa-chevron-right text-info"></i>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. CHAPTER READER VIEW (Prev/Next at Top & Bottom + Chapter Comments)
+    // =========================================================================
+    function openChapterReader(workId, chapterId) {
+      const work = state.works.find(w => w.id === workId);
+      if (work) {
+        work.weeklyReads = (work.weeklyReads || 0) + 1;
+        saveState();
+      }
+      navigateTo('reader', { workId, chapterId });
+    }
+
+    function renderReaderView(workId, chapterId) {
+      const work = state.works.find(w => w.id === workId);
+      if (!work) return `<div class="glass-panel p-4">Work not found.</div>`;
+
+      const chIndex = work.chapters.findIndex(c => c.id === chapterId);
+      const chapter = work.chapters[chIndex];
+      if (!chapter) return `<div class="glass-panel p-4">Chapter not found.</div>`;
+
+      const prevChapter = chIndex > 0 ? work.chapters[chIndex - 1] : null;
+      const nextChapter = chIndex < work.chapters.length - 1 ? work.chapters[chIndex + 1] : null;
+
+      const navControlsHtml = `
+        <div class="glass-panel p-3 my-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <button class="btn btn-glass btn-sm" onclick="navigateTo('detail', { workId: '${work.id}' })">
+            <i class="fa-solid fa-book me-1"></i> Series Info
+          </button>
+
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm ${prevChapter ? 'btn-blue-grad' : 'btn-glass disabled'}"
+                    ${prevChapter ? `onclick="openChapterReader('${work.id}', '${prevChapter.id}')"` : 'disabled'}>
+              <i class="fa-solid fa-chevron-left me-1"></i> Previous Chapter
+            </button>
+
+            <select class="form-select form-select-sm" style="max-width: 190px;" onchange="openChapterReader('${work.id}', this.value)">
+              ${work.chapters.map(c => `
+                <option value="${c.id}" ${c.id === chapter.id ? 'selected' : ''}>Ch. ${c.number}: ${escapeHtml(c.title)}</option>
+              `).join('')}
+            </select>
+
+            <button class="btn btn-sm ${nextChapter ? 'btn-blue-grad' : 'btn-glass disabled'}"
+                    ${nextChapter ? `onclick="openChapterReader('${work.id}', '${nextChapter.id}')"` : 'disabled'}>
+              Next Chapter <i class="fa-solid fa-chevron-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      return `
+        <div class="text-center mb-2">
+          <span class="badge badge-type mb-1">${escapeHtml(work.type)}</span>
+          <h3 class="fw-bold text-white mb-0">${escapeHtml(work.title)}</h3>
+          <p class="text-info fw-semibold">Chapter ${chapter.number}: ${escapeHtml(chapter.title)}</p>
+        </div>
+
+        <!-- TOP NAVIGATION (Before First Image) -->
+        ${navControlsHtml}
+
+        <!-- CHAPTER PAGES (Vertical Strip) -->
+        <div class="my-4 d-flex flex-column gap-2 align-items-center">
+          ${chapter.images.map((imgUrl, idx) => `
+            <div class="w-100 text-center position-relative">
+              <img src="${escapeHtml(imgUrl)}"
+                   onerror="this.src='https://placehold.co/800x1200/0b1329/60a5fa?text=Page+${idx + 1}'"
+                   class="reader-page-img"
+                   alt="Page ${idx + 1}"
+                   loading="lazy" />
+              <div class="small text-secondary mt-1 mb-2">Page ${idx + 1} of ${chapter.images.length}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- BOTTOM NAVIGATION (After Last Image) -->
+        ${navControlsHtml}
+
+        <!-- CHAPTER COMMENTS SECTION -->
+        <div class="glass-panel p-4 mt-4">
+          <h5 class="fw-bold mb-3"><i class="fa-solid fa-comments text-info me-2"></i>Chapter Comments (${(chapter.comments || []).length})</h5>
+
+          <form onsubmit="postChapterComment(event, '${work.id}', '${chapter.id}')" class="mb-4">
+            <div class="input-group">
+              <input type="text" id="chapterCommentInput" class="form-control" placeholder="Write a comment on Chapter ${chapter.number}..." required />
+              <button type="submit" class="btn btn-blue-grad px-4">
+                <i class="fa-solid fa-paper-plane me-1"></i> Post
+              </button>
+            </div>
+          </form>
+
+          <div class="d-flex flex-column gap-3">
+            ${(!chapter.comments || chapter.comments.length === 0) ? `
+              <p class="text-secondary small text-center py-3 mb-0">Be the first to comment on this chapter!</p>
+            ` : chapter.comments.map(c => `
+              <div class="p-3 rounded-3 d-flex gap-3 align-items-start" style="background: rgba(6,10,22,0.75); border: 1px solid rgba(59,130,246,0.18);">
+                <img src="${escapeHtml(c.pfp)}" onerror="this.src='https://placehold.co/80x80/1d4ed8/fff?text=U'" class="rounded-circle object-fit-cover" width="40" height="40" alt="Avatar" />
+                <div class="flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-bold text-info small">${escapeHtml(c.user)}</span>
+                    <span class="text-secondary" style="font-size:0.75rem;">${escapeHtml(c.date)}</span>
+                  </div>
+                  <p class="mb-0 small text-light">${escapeHtml(c.text)}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. USER PROFILE VIEW (PFP Edit, Favorites, My Works, Mail Inbox, 18+ Setting)
+    // =========================================================================
+    function renderProfileView() {
+      const user = getCurrentUser();
+      if (!user) {
+        return `<div class="glass-panel p-5 text-center"><h4>Please sign in to access your profile.</h4><button class="btn btn-blue-grad mt-3" onclick="openAuthModal('login')">Sign In</button></div>`;
+      }
+
+      const tab = currentRoute.profileTab || 'favorites';
+      const favoriteWorks = state.works.filter(w => user.favorites.includes(w.id));
+      const myWorks = state.works.filter(w => w.artistId === user.id);
+      const unreadCount = (user.mail || []).filter(m => !m.read).length;
+
+      return `
+        <div class="glass-panel p-4 mb-4">
+          <div class="row align-items-center gy-3">
+            <div class="col-auto">
+              <img src="${escapeHtml(user.pfp)}" onerror="this.src='https://placehold.co/150x150/1d4ed8/fff?text=User'" class="rounded-circle border border-3 border-primary object-fit-cover" width="88" height="88" alt="Profile Picture" />
+            </div>
+            <div class="col">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <h3 class="fw-bold mb-0">${escapeHtml(user.username)}</h3>
+                <span class="badge ${user.role === 'admin' ? 'bg-warning text-dark' : (user.isApprovedCreator ? 'bg-info text-dark' : 'bg-secondary')}">
+                  ${user.role === 'admin' ? 'Website Admin' : (user.isApprovedCreator ? 'Verified Creator' : 'Reader Account')}
+                </span>
+              </div>
+              <p class="text-secondary small mb-2">${escapeHtml(user.email)}</p>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-sm ${tab === 'favorites' ? 'btn-blue-grad' : 'btn-glass'}" onclick="navigateTo('profile', { profileTab: 'favorites' })">
+                  <i class="fa-solid fa-heart me-1"></i> Favorites (${favoriteWorks.length})
+                </button>
+                <button class="btn btn-sm ${tab === 'works' ? 'btn-blue-grad' : 'btn-glass'}" onclick="navigateTo('profile', { profileTab: 'works' })">
+                  <i class="fa-solid fa-book me-1"></i> My Series (${myWorks.length})
+                </button>
+                <button class="btn btn-sm ${tab === 'mail' ? 'btn-blue-grad' : 'btn-glass'}" onclick="openProfileMailTab()">
+                  <i class="fa-solid fa-envelope me-1"></i> Mail Inbox ${unreadCount > 0 ? `<span class="badge bg-danger ms-1">${unreadCount}</span>` : ''}
+                </button>
+                <button class="btn btn-sm ${tab === 'settings' ? 'btn-blue-grad' : 'btn-glass'}" onclick="navigateTo('profile', { profileTab: 'settings' })">
+                  <i class="fa-solid fa-gear me-1"></i> Profile & 18+ Settings
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        ${tab === 'favorites' ? `
+          <div class="glass-panel p-4">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-heart text-danger me-2"></i>Liked & Favorite Series</h5>
+            ${favoriteWorks.length === 0 ? `<p class="text-secondary small">You haven't liked any works yet.</p>` : `
+              <div class="row g-3">
+                ${favoriteWorks.map(w => renderWorkCard(w)).join('')}
+              </div>
+            `}
+          </div>
+        ` : ''}
+
+        ${tab === 'works' ? `
+          <div class="glass-panel p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0"><i class="fa-solid fa-palette text-info me-2"></i>My Released & Private Series</h5>
+              <button class="btn btn-blue-grad btn-sm" onclick="handlePublishNavClick()">
+                <i class="fa-solid fa-plus me-1"></i> Create New Series
+              </button>
+            </div>
+            ${myWorks.length === 0 ? `<p class="text-secondary small">You haven't created any series yet.</p>` : `
+              <div class="row g-3">
+                ${myWorks.map(w => renderWorkCard(w, `<span class="badge ${w.visibility === 'published' ? 'bg-success' : 'bg-warning text-dark'}">${w.visibility === 'published' ? 'Public' : 'Private'}</span>`)).join('')}
+              </div>
+            `}
+          </div>
+        ` : ''}
+
+        ${tab === 'mail' ? `
+          <div class="glass-panel p-4">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-inbox text-warning me-2"></i>System Mail & Admin Notifications</h5>
+            ${(!user.mail || user.mail.length === 0) ? `<p class="text-secondary small">No messages in your inbox.</p>` : `
+              <div class="d-flex flex-column gap-3">
+                ${user.mail.map(m => `
+                  <div class="p-3 rounded-3 border ${m.read ? 'border-secondary border-opacity-25' : 'border-primary'}" style="background: rgba(6,10,22,0.8);">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <span class="fw-bold text-info">${escapeHtml(m.subject)}</span>
+                      <span class="small text-secondary">${escapeHtml(m.date)}</span>
+                    </div>
+                    <p class="small text-light mb-0">${escapeHtml(m.body)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        ` : ''}
+
+        ${tab === 'settings' ? `
+          <div class="glass-panel p-4">
+            <h5 class="fw-bold mb-4"><i class="fa-solid fa-sliders text-primary me-2"></i>Account & Content Preferences</h5>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <form onsubmit="updateProfilePicture(event)">
+                  <label class="form-label fw-semibold">Change Profile Picture (PFP URL)</label>
+                  <div class="input-group mb-2">
+                    <input type="url" id="newPfpUrl" class="form-control" value="${escapeHtml(user.pfp)}" required />
+                    <button type="submit" class="btn btn-blue-grad">Update PFP</button>
+                  </div>
+                  <div class="d-flex gap-2 mt-2">
+                    <button type="button" class="btn btn-sm btn-glass" onclick="document.getElementById('newPfpUrl').value='https://placehold.co/150x150/1e3a8a/60a5fa?text=${encodeURIComponent(user.username.slice(0,2).toUpperCase())}'">Blue Avatar</button>
+                    <button type="button" class="btn btn-sm btn-glass" onclick="document.getElementById('newPfpUrl').value='https://placehold.co/150x150/0f172a/38bdf8?text=STAR'">Cyber Avatar</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="col-md-6">
+                <div class="p-3 rounded-4 border border-danger border-opacity-50" style="background: rgba(220,38,38,0.08);">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="toggle18Switch" ${user.show18Plus ? 'checked' : ''} onchange="toggleUser18Plus(this.checked)">
+                    <label class="form-check-label fw-bold text-light" for="toggle18Switch">
+                      Enable 18+ Mature Content
+                    </label>
+                  </div>
+                  <p class="small text-secondary mt-2 mb-0">
+                    By default, Ereschia only displays <strong>3+</strong> and <strong>13+</strong> recommendations. Turn this switch ON to view <strong>18+</strong> series across Home, Search, and Top 100 Leaderboards.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // 7. ADMIN DASHBOARD VIEW (Approve/Reject Creator Requests & Moderate All Works)
+    // =========================================================================
+    function renderAdminView() {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'admin') {
+        return `<div class="glass-panel p-5 text-center text-danger"><h4>Access Denied: Admin Privileges Required.</h4></div>`;
+      }
+
+      const pendingRequests = state.creatorRequests.filter(r => r.status === 'pending');
+
+      return `
+        <div class="glass-panel p-4 mb-4">
+          <h3 class="fw-bold mb-1"><i class="fa-solid fa-shield-halved text-warning me-2"></i>Ereschia Admin Control Center</h3>
+          <p class="text-secondary small mb-0">Review creator publishing applications, adjust series age ratings, and enforce Privacy & Terms.</p>
+        </div>
+
+        <!-- Creator Requests Queue -->
+        <div class="glass-panel p-4 mb-4">
+          <h5 class="fw-bold mb-3"><i class="fa-solid fa-user-check text-info me-2"></i>Pending Creator Publishing Requests (${pendingRequests.length})</h5>
+          ${pendingRequests.length === 0 ? `<p class="text-secondary small mb-0">No pending requests at the moment.</p>` : `
+            <div class="d-flex flex-column gap-3">
+              ${pendingRequests.map(req => `
+                <div class="p-3 rounded-3 border border-info border-opacity-50 d-flex flex-wrap justify-content-between align-items-center gap-3" style="background: rgba(6,10,22,0.85);">
+                  <div>
+                    <div class="fw-bold text-white">${escapeHtml(req.username)} <span class="badge bg-primary ms-2">${escapeHtml(req.workType)}</span></div>
+                    <div class="small text-secondary mb-1">Submitted: ${escapeHtml(req.createdAt)}</div>
+                    <p class="small text-light mb-0">"${escapeHtml(req.message)}"</p>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-success btn-sm px-3" onclick="processCreatorRequest('${req.id}', true)">
+                      <i class="fa-solid fa-check me-1"></i> Approve & Notify
+                    </button>
+                    <button class="btn btn-danger btn-sm px-3" onclick="processCreatorRequest('${req.id}', false)">
+                      <i class="fa-solid fa-xmark me-1"></i> Reject & Notify
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+
+        <!-- All Works Moderation Table -->
+        <div class="glass-panel p-4">
+          <h5 class="fw-bold mb-3"><i class="fa-solid fa-gavel text-warning me-2"></i>All Platform Series Moderation (${state.works.length})</h5>
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+              <thead>
+                <tr class="text-secondary small">
+                  <th>Series</th>
+                  <th>Creator</th>
+                  <th>Type</th>
+                  <th>Visibility</th>
+                  <th>Age Rating</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.works.map(w => `
+                  <tr>
+                    <td>
+                      <a href="#" class="text-info fw-semibold text-decoration-none" onclick="navigateTo('detail', { workId: '${w.id}' }); return false;">
+                        ${escapeHtml(w.title)}
+                      </a>
+                    </td>
+                    <td class="small">${escapeHtml(w.artistName)}</td>
+                    <td><span class="badge badge-type">${escapeHtml(w.type)}</span></td>
+                    <td><span class="badge ${w.visibility === 'published' ? 'bg-success' : 'bg-warning text-dark'}">${escapeHtml(w.visibility)}</span></td>
+                    <td>
+                      <select class="form-select form-select-sm" style="width:90px;" onchange="adminChangeAgeRating('${w.id}', this.value)">
+                        <option value="3+" ${w.ageRating === '3+' ? 'selected' : ''}>3+</option>
+                        <option value="13+" ${w.ageRating === '13+' ? 'selected' : ''}>13+</option>
+                        <option value="18+" ${w.ageRating === '18+' ? 'selected' : ''}>18+</option>
+                      </select>
+                    </td>
+                    <td class="text-end">
+                      <button class="btn btn-sm btn-outline-danger" onclick="adminDeleteWork('${w.id}')">
+                        <i class="fa-solid fa-trash"></i> Remove
+                      </button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // AUTHENTICATION ACTIONS
+    // =========================================================================
+    function openAuthModal(tab = 'login') {
+      switchAuthTab(tab);
+      const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('authModal'));
+      modal.show();
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').classList.toggle('d-none', !isLogin);
+      document.getElementById('registerForm').classList.toggle('d-none', isLogin);
+      document.getElementById('tab-login-btn').classList.toggle('active', isLogin);
+      document.getElementById('tab-register-btn').classList.toggle('active', !isLogin);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPassword').value;
+      const found = state.users.find(u => u.email.toLowerCase() === email && u.password === pass);
+
+      if (!found) {
+        showToast('Sign In Failed', 'Invalid email or password. Try one of the quick demo accounts below.', 'fa-triangle-exclamation');
+        return;
+      }
+
+      state.currentUserId = found.id;
+      saveState();
+      bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+      updateNavbar();
+      renderApp();
+      showToast('Welcome Back!', `Signed in as ${found.username}`);
+    }
+
+    function quickLogin(email) {
+      const found = state.users.find(u => u.email === email);
+      if (found) {
+        state.currentUserId = found.id;
+        saveState();
+        bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+        updateNavbar();
+        renderApp();
+        showToast('Signed In', `Logged in as ${found.username}`);
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const username = document.getElementById('regUsername').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const password = document.getElementById('regPassword').value;
+
+      if (state.users.some(u => u.email.toLowerCase() === email)) {
+        showToast('Registration Error', 'This email is already registered.', 'fa-triangle-exclamation');
+        return;
+      }
+
+      const newUser = {
+        id: 'u-' + Date.now(),
+        username,
+        email,
+        password,
+        role: 'user',
+        isApprovedCreator: false,
+        pfp: `https://placehold.co/150x150/1d4ed8/ffffff?text=${encodeURIComponent(username.slice(0, 2).toUpperCase())}`,
+        show18Plus: false,
+        favorites: [],
+        mail: [
+          {
+            id: 'm-' + Date.now(),
+            subject: 'Welcome to Ereschia!',
+            body: `Hello ${username}! Your account is ready. To publish your own Manga, Manhwa, Manhua, or Comic, click "Publish Work" to submit a creator request to the Admin.`,
+            date: new Date().toISOString().slice(0, 16).replace('T', ' '),
+            read: false
+          }
+        ]
+      };
+
+      state.users.push(newUser);
+      state.currentUserId = newUser.id;
+      saveState();
+      bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+      updateNavbar();
+      renderApp();
+      showToast('Account Created', `Welcome to Ereschia, ${username}!`);
+    }
+
+    function logoutUser() {
+      state.currentUserId = null;
+      saveState();
+      navigateTo('home');
+      showToast('Signed Out', 'You have been logged out.');
+    }
+
+    // =========================================================================
+    // CREATOR REQUEST & ADMIN APPROVAL WORKFLOW
+    // =========================================================================
+    function handlePublishNavClick() {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast('Sign In Required', 'Please sign in or register first to release works.', 'fa-lock');
+        openAuthModal('login');
+        return;
+      }
+
+      if (user.role === 'admin' || user.isApprovedCreator) {
+        openCreateWorkModal();
+      } else {
+        const existingPending = state.creatorRequests.find(r => r.userId === user.id && r.status === 'pending');
+        if (existingPending) {
+          showToast('Request Pending', 'Your creator application is awaiting Admin review. Check your Mail inbox soon!', 'fa-hourglass-half');
+          return;
+        }
+        const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('creatorRequestModal'));
+        modal.show();
+      }
+    }
+
+    function submitCreatorRequest(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const workType = document.getElementById('reqWorkType').value;
+      const message = document.getElementById('reqMessage').value.trim();
+
+      state.creatorRequests.unshift({
+        id: 'req-' + Date.now(),
+        userId: user.id,
+        username: user.username,
+        workType,
+        message,
+        status: 'pending',
+        createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
+      });
+
+      saveState();
+      bootstrap.Modal.getInstance(document.getElementById('creatorRequestModal')).hide();
+      updateNavbar();
+      showToast('Request Sent to Admin', 'You will receive a notification in your website Mail once reviewed.');
+    }
+
+    function processCreatorRequest(reqId, isApproved) {
+      const req = state.creatorRequests.find(r => r.id === reqId);
+      if (!req) return;
+
+      req.status = isApproved ? 'approved' : 'rejected';
+      const targetUser = state.users.find(u => u.id === req.userId);
+
+      if (targetUser) {
+        if (isApproved) {
+          targetUser.isApprovedCreator = true;
+        }
+        targetUser.mail = targetUser.mail || [];
+        targetUser.mail.unshift({
+          id: 'mail-' + Date.now(),
+          subject: isApproved
+            ? 'Creator Request Approved — You Can Now Publish!'
+            : 'Creator Request Update — Application Declined',
+          body: isApproved
+            ? `Hello ${targetUser.username}, the Website Admin has APPROVED your request to release ${req.workType} series on Ereschia! Click "Publish Work" in the navigation bar to create your first series.`
+            : `Hello ${targetUser.username}, your request to release ${req.workType} series was not approved at this time. Please ensure your portfolio complies with Ereschia Privacy & Terms before reapplying.`,
+          date: new Date().toISOString().slice(0, 16).replace('T', ' '),
+          read: false
+        });
+      }
+
+      saveState();
+      updateNavbar();
+      renderApp();
+      showToast(
+        isApproved ? 'Creator Approved' : 'Request Rejected',
+        `Notification mail sent to ${req.username}.`
+      );
+    }
+
+    // =========================================================================
+    // WORK CREATION, EDITING, CHAPTER UPLOAD (4-200 IMAGES) & MODERATION
+    // =========================================================================
+    function openCreateWorkModal() {
+      document.getElementById('workFormModalTitle').innerHTML = '<i class="fa-solid fa-wand-magic-sparkles text-primary me-2"></i>Release New Series';
+      document.getElementById('editWorkId').value = '';
+      document.getElementById('workTitleInput').value = '';
+      document.getElementById('workTypeInput').value = 'Manhwa';
+      document.getElementById('workGenreInput').value = 'Action';
+      document.getElementById('workAgeInput').value = '13+';
+      document.getElementById('workStatusInput').value = 'Ongoing';
+      document.getElementById('workVisibilityInput').value = 'private'; // Default private as specified
+      document.getElementById('workCoverInput').value = '';
+      document.getElementById('workDescInput').value = '';
+
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('workFormModal')).show();
+    }
+
+    function openEditWorkModal(workId) {
+      const work = state.works.find(w => w.id === workId);
+      if (!work) return;
+
+      document.getElementById('workFormModalTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-info me-2"></i>Edit Series Details';
+      document.getElementById('editWorkId').value = work.id;
+      document.getElementById('workTitleInput').value = work.title;
+      document.getElementById('workTypeInput').value = work.type;
+      document.getElementById('workGenreInput').value = work.genre;
+      document.getElementById('workAgeInput').value = work.ageRating;
+      document.getElementById('workStatusInput').value = work.status;
+      document.getElementById('workVisibilityInput').value = work.visibility;
+      document.getElementById('workCoverInput').value = work.cover;
+      document.getElementById('workDescInput').value = work.description || '';
+
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('workFormModal')).show();
+    }
+
+    function fillSampleCover() {
+      const title = document.getElementById('workTitleInput').value.trim() || 'New Ereschia Series';
+      document.getElementById('workCoverInput').value = makeCoverUrl(title, '0a1633', '2563eb', '93c5fd');
+    }
+
+    function saveWorkForm(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const editId = document.getElementById('editWorkId').value;
+      const title = document.getElementById('workTitleInput').value.trim();
+      const type = document.getElementById('workTypeInput').value;
+      const genre = document.getElementById('workGenreInput').value;
+      const ageRating = document.getElementById('workAgeInput').value;
+      const status = document.getElementById('workStatusInput').value;
+      const visibility = document.getElementById('workVisibilityInput').value;
+      const cover = document.getElementById('workCoverInput').value.trim();
+      const description = document.getElementById('workDescInput').value.trim();
+
+      if (editId) {
+        const work = state.works.find(w => w.id === editId);
+        if (work && (user.role === 'admin' || work.artistId === user.id)) {
+          Object.assign(work, { title, type, genre, ageRating, status, visibility, cover, description });
+          saveState();
+          bootstrap.Modal.getInstance(document.getElementById('workFormModal')).hide();
+          navigateTo('detail', { workId: work.id });
+          showToast('Series Updated', `"${title}" has been updated.`);
+        }
+      } else {
+        const newWork = {
+          id: 'w-' + Date.now(),
+          title,
+          type,
+          genre,
+          ageRating,
+          status,
+          visibility, // Defaults to 'private' unless changed
+          artistId: user.id,
+          artistName: user.username,
+          cover,
+          description,
+          weeklyReads: 1,
+          ratings: [],
+          chapters: []
+        };
+        state.works.push(newWork);
+        saveState();
+        bootstrap.Modal.getInstance(document.getElementById('workFormModal')).hide();
+        navigateTo('detail', { workId: newWork.id });
+        showToast('Series Created', `"${title}" created (${visibility === 'private' ? 'Private by default' : 'Published'}).`);
+      }
+    }
+
+    function toggleWorkVisibility(workId) {
+      const work = state.works.find(w => w.id === workId);
+      if (!work) return;
+      work.visibility = work.visibility === 'published' ? 'private' : 'published';
+      saveState();
+      renderApp();
+      showToast('Visibility Updated', `"${work.title}" is now ${work.visibility.toUpperCase()}.`);
+    }
+
+    function toggleWorkStatus(workId) {
+      const work = state.works.find(w => w.id === workId);
+      if (!work) return;
+      work.status = work.status === 'Ongoing' ? 'End' : 'Ongoing';
+      saveState();
+      renderApp();
+      showToast('Status Updated', `"${work.title}" marked as ${work.status}.`);
+    }
+
+    function adminChangeAgeRating(workId, newAge) {
+      const work = state.works.find(w => w.id === workId);
+      if (!work) return;
+      work.ageRating = newAge;
+      saveState();
+      renderApp();
+      showToast('Admin Age Rating Updated', `"${work.title}" set to ${newAge}.`);
+    }
+
+    function adminDeleteWork(workId) {
+      const idx = state.works.findIndex(w => w.id === workId);
+      if (idx === -1) return;
+      const removed = state.works.splice(idx, 1)[0];
+      saveState();
+      navigateTo('home');
+      showToast('Series Removed by Admin', `"${removed.title}" was deleted for policy compliance.`, 'fa-trash');
+    }
+
+    // Add Chapter Modal & Validation (Min 4, Max 200 images)
+    function openAddChapterModal(workId) {
+      const work = state.works.find(w => w.id === workId);
+      if (!work) return;
+
+      document.getElementById('chapterTargetWorkId').value = workId;
+      document.getElementById('chapterNumberInput').value = work.chapters.length + 1;
+      document.getElementById('chapterTitleInput').value = '';
+      document.getElementById('chapterImagesTextarea').value = '';
+      updateImageLineCounter();
+
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('addChapterModal')).show();
+    }
+
+    document.getElementById('chapterImagesTextarea').addEventListener('input', updateImageLineCounter);
+
+    function updateImageLineCounter() {
+      const lines = document.getElementById('chapterImagesTextarea').value
+        .split('\n')
+        .map(l => l.trim())
+        .filter(l => l.length > 0);
+      const countEl = document.getElementById('imageLineCount');
+      const warnEl = document.getElementById('imageCountWarning');
+      countEl.textContent = lines.length;
+
+      if (lines.length < 4) {
+        warnEl.textContent = `Minimum 4 images required (${4 - lines.length} more needed)`;
+        warnEl.className = 'text-warning';
+      } else if (lines.length > 200) {
+        warnEl.textContent = `Maximum 200 images exceeded!`;
+        warnEl.className = 'text-danger fw-bold';
+      } else {
+        warnEl.textContent = `Valid page count (${lines.length} pages)`;
+        warnEl.className = 'text-success fw-semibold';
+      }
+    }
+
+    function autoFillChapterPages() {
+      const workId = document.getElementById('chapterTargetWorkId').value;
+      const work = state.works.find(w => w.id === workId);
+      const chNum = document.getElementById('chapterNumberInput').value || 1;
+      const title = work ? work.title : 'Ereschia Series';
+
+      const pages = [1, 2, 3, 4, 5].map(p => makePageUrl(title, chNum, p, '0c1836'));
+      document.getElementById('chapterImagesTextarea').value = pages.join('\n');
+      updateImageLineCounter();
+    }
+
+    function handleAddChapter(e) {
+      e.preventDefault();
+      const workId = document.getElementById('chapterTargetWorkId').value;
+      const work = state.works.find(w => w.id === workId);
+      if (!work) return;
+
+      const number = parseFloat(document.getElementById('chapterNumberInput').value);
+      const title = document.getElementById('chapterTitleInput').value.trim();
+      const images = document.getElementById('chapterImagesTextarea').value
+        .split('\n')
+        .map(l => l.trim())
+        .filter(l => l.length > 0);
+
+      if (images.length < 4 || images.length > 200) {
+        showToast('Invalid Page Count', 'Each chapter must contain between 4 and 200 images.', 'fa-triangle-exclamation');
+        return;
+      }
+
+      work.chapters.push({
+        id: 'ch-' + Date.now(),
+        number,
+        title,
+        createdAt: new Date().toISOString().slice(0, 10),
+        images,
+        comments: []
+      });
+
+      work.chapters.sort((a, b) => a.number - b.number);
+      saveState();
+      bootstrap.Modal.getInstance(document.getElementById('addChapterModal')).hide();
+      renderApp();
+      showToast('Chapter Uploaded!', `Chapter ${number}: "${title}" added with ${images.length} pages.`);
+    }
+
+    // =========================================================================
+    // RATINGS, FAVORITES, CHAPTER COMMENTS & PROFILE SETTINGS
+    // =========================================================================
+    function rateWork(workId, stars) {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast('Sign In Required', 'Please sign in to rate series.', 'fa-lock');
+        openAuthModal('login');
+        return;
+      }
+      const work = state.works.find(w => w.id === workId);
+      if (!work) return;
+
+      work.ratings.push(stars);
+      saveState();
+      renderApp();
+      showToast('Rating Submitted', `You rated "${work.title}" ${stars} stars!`);
+    }
+
+    function toggleFavorite(workId) {
+      const user = getCurrentUser();
+      if (!user) {
+        showToast('Sign In Required', 'Sign in to save works to your Favorites.', 'fa-lock');
+        openAuthModal('login');
+        return;
+      }
+      const idx = user.favorites.indexOf(workId);
+      if (idx === -1) {
+        user.favorites.push(workId);
+        showToast('Added to Favorites', 'Saved to your Profile Favorites list.', 'fa-heart');
+      } else {
+        user.favorites.splice(idx, 1);
+        showToast('Removed from Favorites', 'Removed from your Favorites list.');
+      }
+      saveState();
+      renderApp();
+    }
+
+    function postChapterComment(e, workId, chapterId) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) {
+        showToast('Sign In Required', 'Please sign in to comment on chapters.', 'fa-lock');
+        openAuthModal('login');
+        return;
+      }
+      const input = document.getElementById('chapterCommentInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const work = state.works.find(w => w.id === workId);
+      const chapter = work?.chapters.find(c => c.id === chapterId);
+      if (!chapter) return;
+
+      chapter.comments = chapter.comments || [];
+      chapter.comments.unshift({
+        id: 'cmt-' + Date.now(),
+        user: user.username,
+        pfp: user.pfp,
+        text,
+        date: new Date().toISOString().slice(0, 16).replace('T', ' ')
+      });
+
+      saveState();
+      renderApp();
+      showToast('Comment Posted', 'Your comment is now live on this chapter.');
+    }
+
+    function openProfileMailTab() {
+      const user = getCurrentUser();
+      if (user && user.mail) {
+        user.mail.forEach(m => m.read = true);
+        saveState();
+      }
+      navigateTo('profile', { profileTab: 'mail' });
+    }
+
+    function updateProfilePicture(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      const url = document.getElementById('newPfpUrl').value.trim();
+      if (url) {
+        user.pfp = url;
+        saveState();
+        updateNavbar();
+        renderApp();
+        showToast('Profile Updated', 'Your profile picture has been updated.');
+      }
+    }
+
+    function toggleUser18Plus(enabled) {
+      const user = getCurrentUser();
+      if (!user) return;
+      user.show18Plus = enabled;
+      saveState();
+      renderApp();
+      showToast(
+        enabled ? '18+ Mature Content Enabled' : '18+ Mature Content Hidden',
+        enabled ? '18+ works are now visible across Ereschia.' : 'Catalog restricted to 3+ and 13+ works.'
+      );
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      updateNavbar();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
